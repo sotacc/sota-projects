@@ -20,6 +20,7 @@ test('new and legacy headings preserve text, while duplicates and oversized list
   assert.equal(parseSubmission(body.replace('### Summary', '### What does it do?').replace('### Why is it useful?', '### Why is it worth including?')).reason, values.reason);
   assert.throws(() => parseSubmission(body+'\n### What does it do?\nConflicting summary.'), /Duplicate/);
   assert.ok(validateSubmission({...values,audience:'x'.repeat(101)}).errors.audience);
+  assert.throws(() => parseSubmission(submissionBody({...values,audience:'x'.repeat(101)})), /^Error: Who is it for\?: Use up to 4 lines/);
 });
 
 

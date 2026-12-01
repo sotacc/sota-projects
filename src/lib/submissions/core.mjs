@@ -153,7 +153,8 @@ export function parseSubmission(body) {
     fields[key] = section[2].trim();
   }
   const result = validateSubmission(fields);
-  if (Object.keys(result.errors).length) throw new Error(Object.values(result.errors).join(" "));
+  // Name each field so submitters know which section of the Issue to edit.
+  if (Object.keys(result.errors).length) throw new Error(Object.entries(result.errors).map(([key, message]) => `${fieldLabels[key] ?? key}: ${message}`).join("\n"));
   return result.values;
 }
 export function createIssueUrl(target, values) {
